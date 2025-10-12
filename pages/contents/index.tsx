@@ -24,7 +24,7 @@ export default function contents({
             .map(
               (content) =>
                 (content as any).public_url && (
-                  <ProjectItem key={content.id} data={content} />
+                  <ProjectItem key={content.id} data={content as any} />
                 )
             )}
         </section>
