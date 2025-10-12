@@ -19,12 +19,14 @@ export default function contents({
           </p>
         </header>
         <section className="flex flex-wrap gap-10 p-4">
-          {contents.results.map(
-            (content) =>
-              (content as any).public_url && (
-                <ProjectItem key={content.id} data={content} />
-              )
-          )}
+          {contents.results
+            .filter((content) => content.object === "page")
+            .map(
+              (content) =>
+                (content as any).public_url && (
+                  <ProjectItem key={content.id} data={content} />
+                )
+            )}
         </section>
       </Layout>
     </>
