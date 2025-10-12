@@ -42,3 +42,69 @@ a {
 p {
   @apply text-slate-500 dark:text-slate-400;
 }
+
+/* Notion 페이지 스타일 */
+.notion-container {
+  @apply text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800;
+}
+
+.notion-app {
+  background-color: transparent !important;
+}
+
+.notion-container .notion-title {
+  @apply text-slate-900 dark:text-white !important;
+}
+
+.notion-container .notion-h1,
+.notion-container .notion-h2,
+.notion-container .notion-h3 {
+  @apply text-slate-900 dark:text-slate-100 !important;
+}
+
+.notion-container .notion-text {
+  @apply text-slate-700 dark:text-slate-300 !important;
+}
+
+.notion-container p {
+  @apply text-slate-700 dark:text-slate-300 !important;
+}
+
+.notion-container .notion-page {
+  @apply bg-white dark:bg-slate-800 !important;
+}
+
+.notion-container a {
+  @apply text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 !important;
+}
+
+.notion-container code {
+  @apply bg-gray-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200 !important;
+}
+
+.notion-container pre {
+  @apply bg-gray-900 dark:bg-slate-900 !important;
+}
+
+/* 리스트 스타일 */
+.notion-container .notion-list {
+  @apply text-slate-700 dark:text-slate-300 !important;
+}
+
+.notion-container .notion-list-item {
+  @apply text-slate-700 dark:text-slate-300 !important;
+}
+
+.notion-container ul,
+.notion-container ol {
+  @apply text-slate-700 dark:text-slate-300 !important;
+}
+
+.notion-container li {
+  @apply text-slate-700 dark:text-slate-300 !important;
+}
+
+.notion-container .notion-bulleted-list,
+.notion-container .notion-numbered-list {
+  @apply text-slate-700 dark:text-slate-300 !important;
+}
