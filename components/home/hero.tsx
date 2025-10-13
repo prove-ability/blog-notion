@@ -57,7 +57,7 @@ export default function Hero() {
             </button>
           </Link>
           <a
-            href="https://github.com"
+            href="https://github.com/prove-ability"
             target="_blank"
             rel="noopener noreferrer"
             className="px-8 py-3 transition-colors border-2 border-gray-300 rounded-lg dark:border-gray-600 hover:border-blue-600 dark:hover:border-blue-400"
