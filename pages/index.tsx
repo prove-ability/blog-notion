@@ -5,6 +5,10 @@ import Hero from "../components/home/hero";
 import RecentPosts from "../components/home/recentPosts";
 import { fetchContents } from "@/utils/notionClient";
 import { InferGetStaticPropsType } from "next";
+import {
+  PageObjectResponse,
+  PartialPageObjectResponse,
+} from "@notionhq/client/build/src/api-endpoints";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -37,7 +41,10 @@ export async function getStaticProps() {
 
   // 최근 게시글 3개만 가져오기
   const recentPosts = contents.results
-    .filter((content) => content.object === "page")
+    .filter(
+      (content): content is PageObjectResponse | PartialPageObjectResponse =>
+        content.object === "page"
+    )
     .slice(0, 3);
 
   return {
