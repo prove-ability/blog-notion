@@ -14,8 +14,6 @@ export default function RecentPosts({ posts }: Props) {
     return null;
   }
 
-  console.log("posts", posts);
-
   return (
     <section className="w-full">
       <div className="flex items-center justify-between mb-8">
