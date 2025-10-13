@@ -14,6 +14,8 @@ export default function RecentPosts({ posts }: Props) {
     return null;
   }
 
+  console.log("posts", posts);
+
   return (
     <section className="w-full">
       <div className="flex items-center justify-between mb-8">
@@ -40,7 +42,8 @@ export default function RecentPosts({ posts }: Props) {
 
           if ("title" in post.properties.s) {
             title =
-              post.properties.s.title[0]?.plain_text ?? "제목을 입력해주세요";
+              post.properties.s.title.map((t) => t.plain_text).join("") ||
+              "제목을 입력해주세요";
           }
 
           if ("rich_text" in post.properties["description"]) {
