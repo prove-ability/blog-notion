@@ -50,11 +50,15 @@ export default function ProjectItem({ data }: Props) {
   }
   if ("properties" in data) {
     if ("title" in data.properties.s) {
-      title = data.properties.s.title[0]?.plain_text ?? "제목을 입력해주세요";
+      title =
+        data.properties.s.title.map((t) => t.plain_text).join("") ||
+        "제목을 입력해주세요";
     }
     if ("rich_text" in data.properties["description"]) {
       description =
-        data.properties["description"].rich_text[0]?.plain_text ?? "";
+        data.properties["description"].rich_text
+          .map((t) => t.plain_text)
+          .join("") || "";
     }
     if ("multi_select" in data.properties["tags"]) {
       tags = data.properties["tags"].multi_select;
@@ -70,41 +74,77 @@ export default function ProjectItem({ data }: Props) {
         },
       }}
     >
-      <article className="max-w-md min-w-min project-card">
+      <article className="group overflow-hidden transition-all duration-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:shadow-xl hover:border-blue-400 dark:hover:border-blue-500 hover:-translate-y-1">
         {imgSrc && (
-          <Image
-            className="w-full rounded-t-xl"
-            src={imgSrc}
-            alt={`cover-${title}`}
-            placeholder="blur"
-            blurDataURL={
-              "https://avatars.githubusercontent.com/u/44238060?s=48&v=4"
-            }
-            width={200}
-            height={275}
-            quality={100}
-          />
+          <div className="overflow-hidden">
+            <Image
+              className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+              src={imgSrc}
+              alt={`cover-${title}`}
+              placeholder="blur"
+              blurDataURL={
+                "https://avatars.githubusercontent.com/u/44238060?s=48&v=4"
+              }
+              width={400}
+              height={192}
+              quality={100}
+            />
+          </div>
         )}
-        <div className="flex flex-col p-4">
-          <h2 className="text-2xl font-bold">{title}</h2>
-          {description && <h3 className="mt-4 text-xl">{description}</h3>}
-          <h4 className="ml-auto">
-            <span className="text-gray-500">작성일: </span>
-            {createdTime}
-          </h4>
-          <h4 className="ml-auto">
-            <span className="text-gray-500">최근 수정일: </span>
-            {lastEditedTime}
-          </h4>
+        <div className="flex flex-col p-6 space-y-4">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+            {title}
+          </h2>
+          {description && (
+            <p className="text-gray-600 dark:text-gray-400 line-clamp-2">
+              {description}
+            </p>
+          )}
+          <div className="flex flex-col gap-1 text-sm text-gray-500 dark:text-gray-500 pt-2 border-t border-gray-100 dark:border-gray-700">
+            <div className="flex items-center gap-2">
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
+                />
+              </svg>
+              <span>{createdTime}</span>
+            </div>
+            {lastEditedTime !== createdTime && (
+              <div className="flex items-center gap-2">
+                <svg
+                  className="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                  />
+                </svg>
+                <span>수정: {lastEditedTime}</span>
+              </div>
+            )}
+          </div>
           {tags.length > 0 && (
-            <div className="flex items-start mt-2">
+            <div className="flex flex-wrap gap-2 pt-2">
               {tags.map((tag) => (
-                <h4
+                <span
                   key={tag.id}
-                  className="px-2 py-1 mr-2 rounded-md bg-sky-200 dark:bg-sky-700"
+                  className="px-3 py-1 text-sm font-medium rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300"
                 >
                   {tag.name}
-                </h4>
+                </span>
               ))}
             </div>
           )}
