@@ -3,9 +3,17 @@ import "prismjs/themes/prism-tomorrow.css";
 import "katex/dist/katex.min.css";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import Layout from "@/components/layout";
 import { useRouter } from "next/router";
 import { NotionRenderer } from "react-notion-x";
+import { Code } from "react-notion-x/build/third-party/code";
+import { Collection } from "react-notion-x/build/third-party/collection";
+import { Equation } from "react-notion-x/build/third-party/equation";
+const Modal = dynamic(
+  () => import("react-notion-x/build/third-party/modal").then((m) => m.Modal),
+  { ssr: false }
+);
 import { ExtendedRecordMap } from "notion-types";
 import { useTheme } from "next-themes";
 
@@ -49,11 +57,17 @@ export default function ContentDetail() {
       {isLoading && <div className="p-8 text-center">로딩 중...</div>}
       {error && <div className="p-8 text-center text-red-500">{error}</div>}
       {recordMap && (
-        <div className="notion-container">
+        <div className="notion-frame notion-container">
           <NotionRenderer 
             recordMap={recordMap} 
             fullPage 
-            darkMode={theme === "dark"} 
+            darkMode={theme === "dark"}
+            components={{
+              Code,
+              Collection,
+              Equation,
+              Modal,
+            }}
           />
         </div>
       )}
