@@ -1,0 +1,4 @@
+allowBuilds:
+  canvas: false
+  unrs-resolver: false
+  workerd: true

@@ -88,3 +88,21 @@ Notion Database에 다음 속성을 사용합니다.
 ---
 
 Made with Next.js & Notion ✨
+
+## Cloudflare Workers deployment
+
+Use Node.js 24 and pnpm 11.25. Build with `pnpm run build:vinext` and
+check the resulting Worker locally with `pnpm run start:vinext`.
+Use `pnpm run deploy:vinext` only after authorizing Cloudflare for the
+destination account. The Worker is named `blog-notion`; use its
+workers.dev URL independently of the `dev-blog` deployment.
+
+Set `NOTION_API_KEY` and `NOTION_DATABASE_ID` as runtime secrets in
+Workers & Pages → blog-notion → Settings → Variables and Secrets.
+Do not commit values or set them as public Vite variables. A missing
+binding returns HTTP 503 for the listing rather than caching an empty
+page. Successful public list HTML is cached for 10 minutes at the edge
+without requiring a paid service or a KV namespace.
+
+Verify the home page, article list, at least one article detail and
+its media, and the Notion fallback before retiring the Vercel deployment.

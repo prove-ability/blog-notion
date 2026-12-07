@@ -1,12 +1,12 @@
 import React from "react";
 import Layout from "@/components/layout";
 import { fetchContents } from "@/utils/notionClient";
-import { InferGetStaticPropsType } from "next";
+import { InferGetServerSidePropsType } from "next";
 import ProjectItem from "@/components/projectItem";
 
 export default function contents({
   contents,
-}: InferGetStaticPropsType<typeof getStaticProps>) {
+}: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const filteredContents = contents.results.filter(
     (content) => content.object === "page" && (content as any).public_url
   );
@@ -50,11 +50,10 @@ export default function contents({
   );
 }
 
-export async function getStaticProps() {
+export async function getServerSideProps() {
   const contents = await fetchContents();
 
   return {
     props: { contents }, // will be passed to the page component as props
-    revalidate: 600,
   };
 }

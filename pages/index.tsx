@@ -1,10 +1,10 @@
 import Head from "next/head";
-import { Inter } from "@next/font/google";
+import { Inter } from "next/font/google";
 import Layout from "../components/layout";
 import Hero from "../components/home/hero";
 import RecentPosts from "../components/home/recentPosts";
 import { fetchContents } from "@/utils/notionClient";
-import { InferGetStaticPropsType } from "next";
+import { InferGetServerSidePropsType } from "next";
 import {
   PageObjectResponse,
   PartialPageObjectResponse,
@@ -14,7 +14,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export default function Home({
   recentPosts,
-}: InferGetStaticPropsType<typeof getStaticProps>) {
+}: InferGetServerSidePropsType<typeof getServerSideProps>) {
   return (
     <>
       <Head>
@@ -36,7 +36,7 @@ export default function Home({
   );
 }
 
-export async function getStaticProps() {
+export async function getServerSideProps() {
   const contents = await fetchContents();
 
   // 최근 게시글 3개만 가져오기
@@ -49,6 +49,5 @@ export async function getStaticProps() {
 
   return {
     props: { recentPosts },
-    revalidate: 600,
   };
 }
